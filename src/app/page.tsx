@@ -1,65 +1,97 @@
-import Image from "next/image";
+import Link from "next/link";
+import { MapPin, Users, Zap, Search, ArrowRight } from "lucide-react";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-black text-white selection:bg-orange-500 selection:text-black">
+      {/* Hero Section */}
+      <main className="relative flex flex-col items-center justify-center px-6 pt-32 pb-40 text-center overflow-hidden">
+        {/* Neon Glow Effects */}
+        <div className="absolute top-0 -z-10 h-full w-full">
+          <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 h-[600px] w-[600px] rounded-full bg-orange-600/20 blur-[120px]"></div>
+          <div className="absolute bottom-0 right-0 h-[300px] w-[300px] rounded-full bg-orange-500/10 blur-[100px]"></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000">
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-8 text-xs font-bold tracking-widest uppercase border-2 border-orange-500 bg-orange-500/10 text-orange-500 rounded-sm shadow-[0_0_15px_rgba(249,115,22,0.3)]">
+            <Zap size={14} className="fill-current" />
+            Plan-B Activated
+          </div>
+
+          <h1 className="max-w-5xl text-6xl font-black tracking-tighter md:text-8xl lg:text-9xl uppercase italic">
+            Don't Wait. <br />
+            <span className="text-transparent stroke-orange-500 [text-shadow:_0_0_30px_rgb(255_102_0_/_40%)] [-webkit-text-stroke:2px_#ff6600]">
+              Just Pivot.
+            </span>
+          </h1>
+
+          <p className="max-w-xl mx-auto mt-10 text-lg font-medium text-neutral-400 md:text-xl leading-relaxed">
+            Stuck in the Truffles queue? Skip the 60-minute wait. Find the same
+            vibe, the same crowd, and a better table—seconds away.
+          </p>
+
+          <div className="flex flex-col items-center justify-center gap-6 mt-16 sm:flex-row">
+            <Link
+              href="/location"
+              className="group relative px-10 py-5 bg-orange-600 hover:bg-orange-500 text-black font-black uppercase tracking-tighter transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(234,88,12,0.4)]"
+            >
+              <span className="flex items-center gap-2 text-xl">
+                Get Started <ArrowRight size={24} strokeWidth={3} />
+              </span>
+            </Link>
+
+            <button className="px-10 py-5 font-bold uppercase tracking-tighter border-2 border-white hover:bg-white hover:text-black transition-all">
+              See the map
+            </button>
+          </div>
         </div>
       </main>
+
+      {/* Feature Grid with Neon Borders */}
+      <section className="px-6 py-24 border-t border-orange-500/20 bg-neutral-950">
+        <div className="grid max-w-6xl gap-8 mx-auto md:grid-cols-3">
+          {[
+            {
+              icon: <MapPin size={32} />,
+              title: "Nearby Spots",
+              desc: "Walking distance alternatives so you don't even need an Uber.",
+            },
+            {
+              icon: <Users size={32} />,
+              title: "The Right Crowd",
+              desc: "Filters for early 20s, teens, or the chill 30s crowd instantly.",
+            },
+            {
+              icon: <Search size={32} />,
+              title: "Vibe Match",
+              desc: "Menu, music, and lighting—replicated in your Plan B.",
+            },
+          ].map((feature, i) => (
+            <div
+              key={i}
+              className="group p-8 border border-white/5 bg-black hover:border-orange-500/50 transition-all duration-500"
+            >
+              <div className="mb-6 text-orange-500 group-hover:scale-110 transition-transform duration-300">
+                {feature.icon}
+              </div>
+              <h3 className="text-2xl font-black uppercase mb-3 italic tracking-tight">
+                {feature.title}
+              </h3>
+              <p className="text-neutral-500 group-hover:text-neutral-300 transition-colors">
+                {feature.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10 text-center border-t border-white/5 bg-black">
+        <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-neutral-700">
+          Plan-B // Designed for the{" "}
+          <span className="text-orange-900">Bangalore</span> Social Scene
+        </p>
+      </footer>
     </div>
   );
 }
